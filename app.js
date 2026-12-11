@@ -131,7 +131,7 @@
       <div class="stat-card">
         <div class="stat-label">Tracked Resy Venues</div>
         <div class="stat-val">${spots.length}</div>
-        <div class="stat-sub">${savedCount} from your sheet · ${spots.filter((s) => s.region === "Eastside").length} Eastside</div>
+        <div class="stat-sub">${savedCount} shortlist · ${spots.filter((s) => s.region === "Eastside").length} Eastside</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">New on Resy (Latest Scan)</div>
@@ -651,7 +651,7 @@
 
   async function init() {
     try {
-      const resp = await fetch("./data/restaurants.json");
+      const resp = await fetch("./data/restaurants.json?v=3", { cache: "no-store" });
       if (resp.ok) dataset = await resp.json();
     } catch {
       // file:// fallback
