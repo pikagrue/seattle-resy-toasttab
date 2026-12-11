@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seattle Resy + ToastTab Gift Card Finder &amp; AmEx Credit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">RESY × TOAST</div>
+        <div>
+          <h1>Seattle Resy + ToastTab Dining Map</h1>
+          <p class="subtitle">Track new Seattle/Eastside Resy restaurants, verify ToastTab eGift cards, and maximize AmEx Resy credits</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="addRestaurantBtn" class="btn btn-secondary" type="button">+ Add Spot</button>
+        <button id="addCardBtn" class="btn btn-primary" type="button">+ Manage AmEx Cards</button>
+      </div>
+    </header>
+
+    <!-- AMEX RESY CREDIT SUMMARY STRIP -->
+    <section class="credit-banner" id="creditBanner"></section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="map" role="tab" aria-selected="true">Dining Map &amp; Directory</button>
+      <button class="tab" data-tab="credits" role="tab" aria-selected="false">AmEx Resy Credit Tracker</button>
+      <button class="tab" data-tab="changelog" role="tab" aria-selected="false">New on Resy &amp; Scan Diff</button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: MAP & DIRECTORY -->
+      <section class="tab-panel active" id="tab-map">
+        <div class="filter-bar">
+          <input id="searchInput" class="search-input" type="search" placeholder="Search restaurant, neighborhood, cuisine..." />
+          <select id="regionSelect">
+            <option value="all">All Areas (Seattle + Eastside)</option>
+            <option value="Seattle">Seattle</option>
+            <option value="Eastside">Eastside (Bellevue / Kirkland / Redmond / Renton)</option>
+          </select>
+          <select id="cuisineSelect">
+            <option value="all">All Cuisines</option>
+          </select>
+          <select id="toastFilterSelect">
+            <option value="all">All Gift Card Statuses</option>
+            <option value="verified">ToastTab Verified Only</option>
+            <option value="toast_pos">Toast POS (Needs GC Check)</option>
+            <option value="unchecked">Unchecked</option>
+            <option value="non_toast">Non-Toast POS</option>
+          </select>
+          <label class="pill-toggle">
+            <input type="checkbox" id="savedOnlyToggle" />
+            <span>My Saved List ★</span>
+          </label>
+          <label class="pill-toggle">
+            <input type="checkbox" id="newOnlyToggle" />
+            <span>New on Resy ✦</span>
+          </label>
+        </div>
+
+        <div class="map-split">
+          <div class="map-card">
+            <div id="map"></div>
+            <div class="map-legend">
+              <span><i class="dot dot-verified"></i> ToastTab Gift Card Verified</span>
+              <span><i class="dot dot-saved"></i> Saved List (Unchecked)</span>
+              <span><i class="dot dot-new"></i> New on Resy</span>
+              <span><i class="dot dot-default"></i> Active Resy</span>
+            </div>
+          </div>
+
+          <div class="list-card">
+            <div class="list-header">
+              <strong id="resultCountLabel">0 restaurants</strong>
+              <span class="muted">Click any card to focus on map</span>
+            </div>
+            <div class="restaurant-list" id="restaurantList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: AMEX RESY CREDIT TRACKER -->
+      <section class="tab-panel" id="tab-credits">
+        <div class="cards-grid" id="cardsGrid"></div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Resy Credit Usage Log</h2>
+              <p class="panel-desc">Stored locally in your browser. Log dine-in visits or ToastTab eGift card purchases to track every dollar.</p>
+            </div>
+            <div class="actions-inline">
+              <button id="exportStateBtn" class="btn btn-secondary" type="button">Export Backup JSON</button>
+              <button id="logUsageBtn" class="btn btn-primary" type="button">+ Log Credit Used</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Card</th>
+                  <th>Restaurant</th>
+                  <th>Method</th>
+                  <th class="num">Amount</th>
+                  <th>Notes</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="usageLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: NEW ON RESY & SCAN DIFF -->
+      <section class="tab-panel" id="tab-changelog">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Automated Scanner &amp; ToastTab Detector</h2>
+              <p class="panel-desc">Run the PowerShell scanner locally (or on a weekly <code>/schedule</code>) to detect new Seattle/Eastside Resy listings and check their websites for ToastTab eGift card checkouts.</p>
+            </div>
+          </div>
+          <div class="code-box">
+            <div><span class="code-label">Check all restaurants in your list for ToastTab gift cards:</span></div>
+            <code>pwsh ./scripts/scan-seattle-resy.ps1 -ScanExisting</code>
+            <div style="margin-top:10px"><span class="code-label">Check a single restaurant URL instantly:</span></div>
+            <code>pwsh ./scripts/scan-seattle-resy.ps1 -CheckSingleUrl "https://thebutcherstable.com"</code>
+            <div style="margin-top:10px"><span class="code-label">Discover new Seattle + Eastside Resy venues &amp; diff:</span></div>
+            <code>pwsh ./scripts/scan-seattle-resy.ps1 -DiscoverResy -ScanExisting</code>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Scan Diff History</h2>
+              <p class="panel-desc">Newly discovered and removed Resy restaurants across scans.</p>
+            </div>
+          </div>
+          <div id="scanHistoryList" class="history-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Last scan: <strong id="lastScanLabel">—</strong> · Seeded read-only from your <code>Resy Restaurants</code> sheet (never modifies Drive).</span>
+      <span>Tip: ToastTab URLs usually match <code>toasttab.com/&lt;slug&gt;/giftcards</code> or <code>order.toasttab.com/egiftcards/&lt;slug&gt;</code>.</span>
+    </footer>
+  </div>
+
+  <!-- MODAL: ADD RESTAURANT -->
+  <div class="modal-backdrop hidden" id="addSpotModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add / Update Restaurant</h3>
+        <button class="icon-btn" data-close="addSpotModal" type="button">✕</button>
+      </div>
+      <form id="addSpotForm" class="modal-form">
+        <div class="two-col-tight">
+          <div class="field">
+            <label for="spName">Restaurant Name</label>
+            <input id="spName" type="text" required placeholder="e.g. Spinasse" />
+          </div>
+          <div class="field">
+            <label for="spCuisine">Cuisine</label>
+            <input id="spCuisine" type="text" required placeholder="e.g. Italian" />
+          </div>
+        </div>
+        <div class="two-col-tight">
+          <div class="field">
+            <label for="spNeighborhood">Neighborhood</label>
+            <input id="spNeighborhood" type="text" required placeholder="e.g. Capitol Hill" />
+          </div>
+          <div class="field">
+            <label for="spRegion">Region</label>
+            <select id="spRegion">
+              <option value="Seattle">Seattle</option>
+              <option value="Eastside">Eastside</option>
+            </select>
+          </div>
+        </div>
+        <div class="two-col-tight">
+          <div class="field">
+            <label for="spResy">Resy URL</label>
+            <input id="spResy" type="url" placeholder="https://resy.com/cities/seattle-wa/venues/..." />
+          </div>
+          <div class="field">
+            <label for="spWebsite">Official Website</label>
+            <input id="spWebsite" type="url" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="two-col-tight">
+          <div class="field">
+            <label for="spToastStatus">ToastTab Status</label>
+            <select id="spToastStatus">
+              <option value="verified">ToastTab Verified</option>
+              <option value="toast_pos">Toast POS (Check GC)</option>
+              <option value="unchecked">Unchecked</option>
+              <option value="non_toast">Non-Toast POS</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="spToastUrl">ToastTab Gift Card URL</label>
+            <input id="spToastUrl" type="url" placeholder="https://order.toasttab.com/egiftcards/..." />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <div class="spacer"></div>
+          <button class="btn btn-secondary" data-close="addSpotModal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Spot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MANAGE AMEX CARDS -->
+  <div class="modal-backdrop hidden" id="cardModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add AmEx Resy Credit Card</h3>
+        <button class="icon-btn" data-close="cardModal" type="button">✕</button>
+      </div>
+      <form id="cardForm" class="modal-form">
+        <div class="field">
+          <label for="cardPreset">Quick Preset</label>
+          <select id="cardPreset">
+            <option value="gold">AmEx Gold ($50 semi-annual: Jan–Jun / Jul–Dec)</option>
+            <option value="plat">AmEx Platinum ($100 quarterly: Q1–Q4)</option>
+            <option value="delta_reserve">Delta SkyMiles Reserve ($20 monthly)</option>
+            <option value="delta_plat">Delta SkyMiles Platinum ($10 monthly)</option>
+            <option value="custom">Custom Card</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cardName">Card Label</label>
+          <input id="cardName" type="text" value="AmEx Gold" required />
+        </div>
+        <div class="two-col-tight">
+          <div class="field">
+            <label for="cardAmount">Credit Amount ($ per period)</label>
+            <input id="cardAmount" type="number" min="1" step="1" value="50" required />
+          </div>
+          <div class="field">
+            <label for="cardCadence">Reset Cadence</label>
+            <select id="cardCadence">
+              <option value="semiannual">Semi-Annual (Jan–Jun / Jul–Dec)</option>
+              <option value="quarterly">Quarterly (Q1 / Q2 / Q3 / Q4)</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <div class="spacer"></div>
+          <button class="btn btn-secondary" data-close="cardModal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Add Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LOG CREDIT USAGE -->
+  <div class="modal-backdrop hidden" id="usageModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Log Resy Credit Usage</h3>
+        <button class="icon-btn" data-close="usageModal" type="button">✕</button>
+      </div>
+      <form id="usageForm" class="modal-form">
+        <div class="two-col-tight">
+          <div class="field">
+            <label for="useCard">Card</label>
+            <select id="useCard" required></select>
+          </div>
+          <div class="field">
+            <label for="useDate">Date</label>
+            <input id="useDate" type="date" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="useRestaurant">Restaurant</label>
+          <input id="useRestaurant" type="text" list="restaurantNameOptions" required placeholder="e.g. Noi Thai Cuisine" />
+          <datalist id="restaurantNameOptions"></datalist>
+        </div>
+        <div class="two-col-tight">
+          <div class="field">
+            <label for="useMethod">Method</label>
+            <select id="useMethod">
+              <option value="ToastTab eGift Card">ToastTab eGift Card</option>
+              <option value="Dine-in">Dine-in</option>
+              <option value="Takeout / Direct POS">Takeout / Direct POS</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="useAmount">Amount ($)</label>
+            <input id="useAmount" type="number" min="1" step="0.01" value="50" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="useNotes">Notes (optional)</label>
+          <input id="useNotes" type="text" placeholder="e.g. Posted & credited in 3 days" />
+        </div>
+        <div class="modal-actions">
+          <div class="spacer"></div>
+          <button class="btn btn-secondary" data-close="usageModal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="./data/restaurants.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
