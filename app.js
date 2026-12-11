@@ -25,6 +25,7 @@
     region: "all",
     cuisine: "all",
     toastStatus: "all",
+    priceRange: "all",
     savedOnly: false,
     newOnly: false
   };
@@ -141,8 +142,8 @@
 
   function initMap() {
     map = L.map("map", { zoomControl: true }).setView([47.618, -122.31], 11);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap &copy; CARTO",
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors",
       maxZoom: 19
     }).addTo(map);
     markerLayer = L.layerGroup().addTo(map);
@@ -169,6 +170,12 @@
       if (filters.region !== "all" && s.region !== filters.region) return false;
       if (filters.cuisine !== "all" && s.cuisine !== filters.cuisine) return false;
       if (filters.toastStatus !== "all" && s.toastStatus !== filters.toastStatus) return false;
+      if (filters.priceRange !== "all") {
+        const pp = Number(s.estDinnerPerPerson || 50);
+        if (filters.priceRange === "under50" && pp > 50) return false;
+        if (filters.priceRange === "50to95" && (pp <= 50 || pp > 95)) return false;
+        if (filters.priceRange === "over95" && pp <= 95) return false;
+      }
       if (filters.savedOnly && !s.inSavedSheet) return false;
       if (filters.newOnly && !s.isNew) return false;
       if (filters.search) {
@@ -211,10 +218,14 @@
         const gcLine = s.toastGiftCardUrl
           ? `<div style="margin-top:6px"><a href="${s.toastGiftCardUrl}" target="_blank" rel="noopener" style="color:#16a34a;font-weight:700">Open ToastTab eGift Card →</a></div>`
           : "";
+        const priceLine = s.estDinnerPerPerson
+          ? `<div style="margin-top:4px;font-size:12px;color:#334155"><strong>${s.priceTier || "$$"}</strong> · Est. $${s.estDinnerPerPerson}/pp ($${s.estDinnerForTwo} for 2)</div>`
+          : "";
         marker.bindPopup(`
-          <div style="font-family:Inter,sans-serif;min-width:190px;color:#111">
+          <div style="font-family:Inter,sans-serif;min-width:205px;color:#111">
             <strong>${s.name}</strong><br/>
             <span style="font-size:12px;color:#555">${s.neighborhood} · ${s.cuisine}</span>
+            ${priceLine}
             ${gcLine}
             <div style="margin-top:6px;font-size:12px">
               ${s.resyUrl ? `<a href="${s.resyUrl}" target="_blank" rel="noopener">Resy</a>` : ""}
@@ -244,7 +255,8 @@
           </div>
           <div class="badges">
             ${toastBadgeHtml(s)}
-            ${s.inSavedSheet ? `<span class="badge b-saved">★ Saved Sheet</span>` : ""}
+            ${s.estDinnerPerPerson ? `<span class="badge b-price">${s.priceTier || "$$"} · ~$${s.estDinnerPerPerson}/pp ($${s.estDinnerForTwo}/2p)</span>` : ""}
+            ${s.inSavedSheet ? `<span class="badge b-saved">★ Shortlist</span>` : ""}
             ${s.isNew ? `<span class="badge b-new">✦ New</span>` : ""}
             ${visited ? `<span class="badge b-visited">Visited</span>` : ""}
           </div>
@@ -382,11 +394,102 @@
     document.getElementById("usageModal").classList.remove("hidden");
   }
 
+  function renderOptimizer(allSpots) {
+    const credit = Number(document.getElementById("optCardPreset").value) || 100;
+    const mode = document.getElementById("optPartySize").value;
+    const region = document.getElementById("optRegion").value;
+    const toastOnly = document.getElementById("optToastOnly").checked;
+
+    let spots = allSpots.filter((s) => {
+      if (region !== "all" && s.region !== region) return false;
+      if (toastOnly && s.toastStatus !== "verified") return false;
+      if (mode === "stack" && s.toastStatus !== "verified") return false;
+      return true;
+    });
+
+    const scored = spots.map((s) => {
+      const pp = Number(s.estDinnerPerPerson || 50);
+      const p2 = Number(s.estDinnerForTwo || pp * 2);
+      const bill = mode === "1" ? pp : p2;
+      const coveredDollars = Math.min(credit, bill);
+      const coveragePct = bill > 0 ? Math.min(100, (credit / bill) * 100) : 0;
+      const oop = Math.max(0, bill - credit);
+      const wasted = Math.max(0, credit - bill);
+      const stackCycles = Math.ceil(p2 / credit);
+
+      let strategy = "";
+      if (mode === "stack") {
+        strategy = stackCycles <= 1
+          ? `1× $${credit} ToastTab eGift covers full dinner for 2`
+          : `Buy ${stackCycles}× $${credit} ToastTab eGifts across periods for free dinner for 2`;
+      } else if (oop === 0 && wasted <= 10) {
+        strategy = `Sweet spot: ~$0 out-of-pocket, nearly 100% credit utilized`;
+      } else if (oop === 0) {
+        strategy = s.toastStatus === "verified"
+          ? `Free meal! Or bank exact $${credit} via ToastTab eGift`
+          : `Free meal (~$${wasted} credit leftover for drinks/dessert)`;
+      } else if (coveragePct >= 75) {
+        strategy = `High value: ${coveragePct.toFixed(0)}% covered (~$${oop} out-of-pocket)`;
+      } else if (s.toastStatus === "verified") {
+        strategy = `Splurge spot: stack ${stackCycles}× $${credit} ToastTab eGifts first`;
+      } else {
+        strategy = `Splurge dine-in (~${coveragePct.toFixed(0)}% discount)`;
+      }
+
+      // Score favors high utilization + low out-of-pocket + ToastTab flexibility
+      const utilization = coveredDollars / credit;
+      const fitScore = (utilization * 50) + (coveragePct * 0.4) - (wasted * 0.35) + (s.toastStatus === "verified" ? 12 : 0);
+      return { ...s, bill, coveragePct, oop, wasted, strategy, fitScore };
+    }).sort((a, b) => b.fitScore - a.fitScore);
+
+    const bestFree = scored.find((x) => x.oop <= 10);
+    const bestToast = scored.find((x) => x.toastStatus === "verified");
+    const bestSplurge = [...allSpots]
+      .filter((s) => s.toastStatus === "verified" && Number(s.estDinnerForTwo || 0) >= 150)
+      .sort((a, b) => Number(b.estDinnerForTwo) - Number(a.estDinnerForTwo))[0];
+
+    document.getElementById("optimizerSummary").innerHTML = `
+      <div class="opt-callout">
+        <strong>Top Sweet-Spot Pick ($${credit} ${mode === "1" ? "Solo" : mode === "2" ? "for 2" : "eGift Stack"})</strong>
+        <span>${bestFree ? `${bestFree.name} (~$${bestFree.bill} est., $${bestFree.oop} OOP)` : (scored[0] ? `${scored[0].name} (${scored[0].coveragePct.toFixed(0)}% covered)` : "No matches")}</span>
+      </div>
+      <div class="opt-callout">
+        <strong>Best Zero-Waste ToastTab eGift Pick</strong>
+        <span>${bestToast ? `${bestToast.name} — buy exact $${credit} eGift before period reset` : "Enable all statuses to see spots"}</span>
+      </div>
+      <div class="opt-callout">
+        <strong>Best Splurge to Bank Credits Toward</strong>
+        <span>${bestSplurge ? `${bestSplurge.name} (~$${bestSplurge.estDinnerForTwo} for 2 · ToastTab Verified)` : "The Butcher's Table / IL Nido"}</span>
+      </div>`;
+
+    document.getElementById("optimizerTableBody").innerHTML = scored
+      .map((s) => `
+      <tr>
+        <td>
+          <strong>${s.name}</strong>
+          <div style="margin-top:3px">${toastBadgeHtml(s)}</div>
+        </td>
+        <td>${s.neighborhood} · <span style="color:var(--muted)">${s.cuisine}</span></td>
+        <td><span class="badge b-price">${s.priceTier || "$$"}</span></td>
+        <td class="num">~$${s.bill}</td>
+        <td class="num" style="color:${s.coveragePct >= 85 ? "var(--toast)" : "var(--gold)"}"><strong>${s.coveragePct.toFixed(0)}%</strong></td>
+        <td class="num"><strong>$${s.oop}</strong></td>
+        <td style="font-size:0.8rem;color:var(--muted)">${s.strategy}</td>
+        <td>
+          ${s.toastGiftCardUrl
+            ? `<a class="btn btn-toast btn-sm" href="${s.toastGiftCardUrl}" target="_blank" rel="noopener">eGift ↗</a>`
+            : (s.resyUrl ? `<a class="btn btn-secondary btn-sm" href="${s.resyUrl}" target="_blank" rel="noopener">Resy ↗</a>` : "")}
+        </td>
+      </tr>`)
+      .join("");
+  }
+
   function renderAll() {
     const spots = getMergedSpots();
     populateCuisineFilter(spots);
     renderCreditBanner(spots);
     renderMapAndList(spots);
+    renderOptimizer(spots);
     renderCreditsTab();
     renderChangelog();
     document.getElementById("lastScanLabel").textContent = dataset.meta.lastScan || "—";
@@ -418,6 +521,18 @@
     document.getElementById("toastFilterSelect").addEventListener("change", (e) => {
       filters.toastStatus = e.target.value;
       renderMapAndList(getMergedSpots());
+    });
+    document.getElementById("priceFilterSelect").addEventListener("change", (e) => {
+      filters.priceRange = e.target.value;
+      renderMapAndList(getMergedSpots());
+    });
+    document.getElementById("mapThemeToggle").addEventListener("click", (e) => {
+      const mapEl = document.getElementById("map");
+      const isDark = mapEl.classList.toggle("dark-tiles");
+      e.target.textContent = isDark ? "Light Map" : "Dark Map";
+    });
+    ["optCardPreset", "optPartySize", "optRegion", "optToastOnly"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", () => renderOptimizer(getMergedSpots()));
     });
     document.getElementById("savedOnlyToggle").addEventListener("change", (e) => {
       filters.savedOnly = e.target.checked;

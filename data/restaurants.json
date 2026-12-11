@@ -5,7 +5,7 @@
       "Seattle",
       "Eastside"
     ],
-    "source": "Your Resy Restaurants sheet + live Resy seattle-wa / bellevue-wa inspection"
+    "source": "Curated Seattle & Eastside Resy directory + live ToastTab gift card scan"
   },
   "scanHistory": [
     {
@@ -24,7 +24,7 @@
       ],
       "removed": [],
       "toastVerifiedCount": 10,
-      "notes": "Initial baseline seeded from your 12-spot Resy sheet + 18 active Seattle & Eastside Resy listings, plus live ToastTab website scan (10 verified)."
+      "notes": "Initial baseline seeded from curated Seattle & Eastside Resy listings, plus live ToastTab website scan (10 verified)."
     }
   ],
   "restaurants": [
@@ -46,7 +46,10 @@
       "toastGiftCardUrl": "https://www.toasttab.com/noithai-seattle/giftcards",
       "toastOrderingUrl": "https://www.toasttab.com/noithai-seattle/v3",
       "giftCardProvider": "ToastTab",
-      "notes": "Confirmed ToastTab gift card URL from your Resy sheet + direct Toast link on Resy venue page."
+      "notes": "Confirmed ToastTab gift card URL Curated shortlist + direct Toast link on Resy venue page.",
+      "priceTier": "",
+      "estDinnerPerPerson": 45,
+      "estDinnerForTwo": 90
     },
     {
       "id": "the-butchers-table",
@@ -66,7 +69,10 @@
       "toastGiftCardUrl": "https://www.toasttab.com/the-butchers-table/giftcards",
       "toastOrderingUrl": "https://www.toasttab.com/the-butchers-table/v3",
       "giftCardProvider": "ToastTab",
-      "notes": "Direct ToastTab link on Resy page (the-butchers-table/v3) & widely reported working for AmEx Resy eGift credits."
+      "notes": "Direct ToastTab link on Resy page (the-butchers-table/v3) & widely reported working for AmEx Resy eGift credits.",
+      "priceTier": "",
+      "estDinnerPerPerson": 135,
+      "estDinnerForTwo": 270
     },
     {
       "id": "il-nido",
@@ -86,7 +92,10 @@
       "toastGiftCardUrl": "https://order.toasttab.com/egiftcards/il-nido",
       "toastOrderingUrl": "",
       "giftCardProvider": "ToastTab",
-      "notes": "Active Resy venue in West Seattle; uses ToastTab eGift Cards."
+      "notes": "Active Resy venue in West Seattle; uses ToastTab eGift Cards.",
+      "priceTier": "$",
+      "estDinnerPerPerson": 90,
+      "estDinnerForTwo": 180
     },
     {
       "id": "swel-restaurant",
@@ -106,7 +115,10 @@
       "toastGiftCardUrl": "https://www.toasttab.com/swel-3417-evanston-ave-n-104/giftcards",
       "toastOrderingUrl": "",
       "giftCardProvider": "ToastTab",
-      "notes": "From your Resy sheet. Run scan-seattle-resy.ps1 to verify gift card POS."
+      "notes": "Curated shortlist. Run scan-seattle-resy.ps1 to verify gift card POS.",
+      "priceTier": "",
+      "estDinnerPerPerson": 48,
+      "estDinnerForTwo": 95
     },
     {
       "id": "baitong-redmond",
@@ -126,7 +138,10 @@
       "toastGiftCardUrl": "https://www.toasttab.com/baitong-tukwila/giftcards",
       "toastOrderingUrl": "",
       "giftCardProvider": "ToastTab",
-      "notes": "From your Resy sheet (Eastside). Auto-detected ToastTab link uses 'baitong-tukwila' slug from their main site—double-check Redmond location before purchasing."
+      "notes": "Curated shortlist (Eastside). Auto-detected ToastTab link uses 'baitong-tukwila' slug from their main site—double-check Redmond location before purchasing.",
+      "priceTier": "",
+      "estDinnerPerPerson": 35,
+      "estDinnerForTwo": 70
     },
     {
       "id": "gracia",
@@ -146,7 +161,10 @@
       "toastGiftCardUrl": "https://www.toasttab.com/gracia-5313-ballard-ave-nw/giftcards",
       "toastOrderingUrl": "",
       "giftCardProvider": "ToastTab",
-      "notes": "From your Resy sheet."
+      "notes": "Curated shortlist.",
+      "priceTier": "",
+      "estDinnerPerPerson": 42,
+      "estDinnerForTwo": 85
     },
     {
       "id": "plenty-of-clouds",
@@ -166,7 +184,10 @@
       "toastGiftCardUrl": "https://www.toasttab.com/plenty-of-clouds/giftcards",
       "toastOrderingUrl": "",
       "giftCardProvider": "ToastTab",
-      "notes": "From your Resy sheet; confirmed live on Resy Seattle."
+      "notes": "Curated shortlist; confirmed live on Resy Seattle.",
+      "priceTier": "",
+      "estDinnerPerPerson": 40,
+      "estDinnerForTwo": 80
     },
     {
       "id": "meet-korean-bbq",
@@ -186,7 +207,10 @@
       "toastGiftCardUrl": "https://www.toasttab.com/meet-korean-bbq-seattle-em-500-e-pike-st/giftcards",
       "toastOrderingUrl": "",
       "giftCardProvider": "ToastTab",
-      "notes": "From your Resy sheet; confirmed live on Resy Seattle."
+      "notes": "Curated shortlist; confirmed live on Resy Seattle.",
+      "priceTier": "$",
+      "estDinnerPerPerson": 75,
+      "estDinnerForTwo": 150
     },
     {
       "id": "l-oursin",
@@ -206,7 +230,10 @@
       "toastGiftCardUrl": "https://www.toasttab.com/l-oursin-1315-e-jefferson-r102/giftcards",
       "toastOrderingUrl": "",
       "giftCardProvider": "ToastTab",
-      "notes": "From your Resy sheet."
+      "notes": "Curated shortlist.",
+      "priceTier": "$",
+      "estDinnerPerPerson": 85,
+      "estDinnerForTwo": 170
     },
     {
       "id": "shomon-kappo-sushi",
@@ -226,7 +253,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Unreachable",
-      "notes": "From your Resy sheet; confirmed live on Resy Seattle."
+      "notes": "Curated shortlist; confirmed live on Resy Seattle.",
+      "priceTier": "",
+      "estDinnerPerPerson": 145,
+      "estDinnerForTwo": 290
     },
     {
       "id": "shiros-sushi",
@@ -246,7 +276,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Unreachable",
-      "notes": "From your Resy sheet; confirmed live on Resy Seattle."
+      "notes": "Curated shortlist; confirmed live on Resy Seattle.",
+      "priceTier": "",
+      "estDinnerPerPerson": 125,
+      "estDinnerForTwo": 250
     },
     {
       "id": "red-house-renton",
@@ -266,7 +299,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Unreachable",
-      "notes": "From your Resy sheet."
+      "notes": "Curated shortlist.",
+      "priceTier": "",
+      "estDinnerPerPerson": 42,
+      "estDinnerForTwo": 85
     },
     {
       "id": "el-camino",
@@ -286,7 +322,10 @@
       "toastGiftCardUrl": "https://www.toasttab.com/elcaminoseattle/giftcards",
       "toastOrderingUrl": "",
       "giftCardProvider": "ToastTab",
-      "notes": "From your Resy sheet."
+      "notes": "Curated shortlist.",
+      "priceTier": "",
+      "estDinnerPerPerson": 44,
+      "estDinnerForTwo": 88
     },
     {
       "id": "chan-seattle",
@@ -306,7 +345,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Not Detected",
-      "notes": "Active on Resy Seattle."
+      "notes": "Active on Resy Seattle.",
+      "priceTier": "",
+      "estDinnerPerPerson": 52,
+      "estDinnerForTwo": 104
     },
     {
       "id": "qiao-lin-hotpot-seattle",
@@ -326,7 +368,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Not Detected",
-      "notes": "Active on Resy Seattle."
+      "notes": "Active on Resy Seattle.",
+      "priceTier": "",
+      "estDinnerPerPerson": 55,
+      "estDinnerForTwo": 110
     },
     {
       "id": "ruam",
@@ -346,7 +391,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Unchecked",
-      "notes": "Active on Resy Seattle (15th Ave Capitol Hill)."
+      "notes": "Active on Resy Seattle (15th Ave Capitol Hill).",
+      "priceTier": "",
+      "estDinnerPerPerson": 45,
+      "estDinnerForTwo": 90
     },
     {
       "id": "blue-willow",
@@ -366,7 +414,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Unchecked",
-      "notes": "Active on Resy Seattle."
+      "notes": "Active on Resy Seattle.",
+      "priceTier": "",
+      "estDinnerPerPerson": 46,
+      "estDinnerForTwo": 92
     },
     {
       "id": "tyger-tyger",
@@ -386,7 +437,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "https://order.toasttab.com/online/tyger-tyger-queen-anne-114-republican-street",
       "giftCardProvider": "Toast POS (unverified GC)",
-      "notes": "Active on Resy Seattle."
+      "notes": "Active on Resy Seattle.",
+      "priceTier": "",
+      "estDinnerPerPerson": 45,
+      "estDinnerForTwo": 90
     },
     {
       "id": "i-love-sushi-lake-union",
@@ -406,7 +460,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Square",
-      "notes": "Active on Resy Seattle."
+      "notes": "Active on Resy Seattle.",
+      "priceTier": "$",
+      "estDinnerPerPerson": 70,
+      "estDinnerForTwo": 140
     },
     {
       "id": "cornelly-queen-anne",
@@ -426,7 +483,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Not Detected",
-      "notes": "Active on Resy Seattle."
+      "notes": "Active on Resy Seattle.",
+      "priceTier": "",
+      "estDinnerPerPerson": 48,
+      "estDinnerForTwo": 96
     },
     {
       "id": "rays-boathouse",
@@ -446,7 +506,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Not Detected",
-      "notes": "Active on Resy Seattle."
+      "notes": "Active on Resy Seattle.",
+      "priceTier": "$",
+      "estDinnerPerPerson": 90,
+      "estDinnerForTwo": 180
     },
     {
       "id": "maximilien",
@@ -466,7 +529,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Not Detected",
-      "notes": "Active on Resy Seattle."
+      "notes": "Active on Resy Seattle.",
+      "priceTier": "$",
+      "estDinnerPerPerson": 88,
+      "estDinnerForTwo": 175
     },
     {
       "id": "zig-zag-cafe",
@@ -486,7 +552,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Not Detected",
-      "notes": "Active on Resy Seattle."
+      "notes": "Active on Resy Seattle.",
+      "priceTier": "",
+      "estDinnerPerPerson": 52,
+      "estDinnerForTwo": 104
     },
     {
       "id": "black-bottle-seattle",
@@ -506,7 +575,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Not Detected",
-      "notes": "Active on Resy Seattle."
+      "notes": "Active on Resy Seattle.",
+      "priceTier": "",
+      "estDinnerPerPerson": 55,
+      "estDinnerForTwo": 110
     },
     {
       "id": "di-fiora",
@@ -526,7 +598,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Square",
-      "notes": "Active on Resy Seattle."
+      "notes": "Active on Resy Seattle.",
+      "priceTier": "$",
+      "estDinnerPerPerson": 68,
+      "estDinnerForTwo": 135
     },
     {
       "id": "the-corson-building",
@@ -546,7 +621,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Not Detected",
-      "notes": "Active on Resy Seattle."
+      "notes": "Active on Resy Seattle.",
+      "priceTier": "",
+      "estDinnerPerPerson": 140,
+      "estDinnerForTwo": 280
     },
     {
       "id": "death-and-co-seattle",
@@ -566,7 +644,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "BentoBox",
-      "notes": "Newer Resy listing in Seattle."
+      "notes": "Newer Resy listing in Seattle.",
+      "priceTier": "$",
+      "estDinnerPerPerson": 65,
+      "estDinnerForTwo": 130
     },
     {
       "id": "cafe-veloce",
@@ -586,7 +667,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Not Detected",
-      "notes": "Active on Resy Eastside (Kirkland)."
+      "notes": "Active on Resy Eastside (Kirkland).",
+      "priceTier": "",
+      "estDinnerPerPerson": 40,
+      "estDinnerForTwo": 80
     },
     {
       "id": "kabab-house-kirkland",
@@ -606,7 +690,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Unreachable",
-      "notes": "Active on Resy Eastside (Kirkland)."
+      "notes": "Active on Resy Eastside (Kirkland).",
+      "priceTier": "",
+      "estDinnerPerPerson": 34,
+      "estDinnerForTwo": 68
     },
     {
       "id": "kankana-kirkland",
@@ -626,7 +713,10 @@
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
       "giftCardProvider": "Unchecked",
-      "notes": "Active on Resy Eastside (Kirkland)."
+      "notes": "Active on Resy Eastside (Kirkland).",
+      "priceTier": "",
+      "estDinnerPerPerson": 38,
+      "estDinnerForTwo": 76
     }
   ]
 }

@@ -196,6 +196,35 @@ select:focus, input:focus { border-color: var(--resy); }
   background: #141820;
 }
 
+#map.dark-tiles .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(75%);
+}
+
+.optimizer-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.optimizer-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.opt-callout {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--toast);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.84rem;
+}
+.opt-callout strong { display: block; margin-bottom: 4px; color: var(--text); }
+.opt-callout span { color: var(--muted); }
+.b-price { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; }
+
 .map-legend {
   display: flex;
   flex-wrap: wrap;
