@@ -141,7 +141,7 @@
   }
 
   function initMap() {
-    map = L.map("map", { zoomControl: true }).setView([47.618, -122.31], 11);
+    map = L.map("map", { zoomControl: true }).setView([47.62, -122.24], 11);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap contributors",
       maxZoom: 19
@@ -165,9 +165,18 @@
     if (cuisines.includes(prev)) sel.value = prev;
   }
 
+  function matchesRegionFilter(spot, regionVal) {
+    if (regionVal === "all") return true;
+    if (regionVal.startsWith("city:")) {
+      const targetCity = regionVal.slice(5);
+      return (spot.city || spot.region) === targetCity;
+    }
+    return spot.region === regionVal;
+  }
+
   function getFilteredSpots(spots) {
     return spots.filter((s) => {
-      if (filters.region !== "all" && s.region !== filters.region) return false;
+      if (!matchesRegionFilter(s, filters.region)) return false;
       if (filters.cuisine !== "all" && s.cuisine !== filters.cuisine) return false;
       if (filters.toastStatus !== "all" && s.toastStatus !== filters.toastStatus) return false;
       if (filters.priceRange !== "all") {
@@ -401,7 +410,7 @@
     const toastOnly = document.getElementById("optToastOnly").checked;
 
     let spots = allSpots.filter((s) => {
-      if (region !== "all" && s.region !== region) return false;
+      if (!matchesRegionFilter(s, region)) return false;
       if (toastOnly && s.toastStatus !== "verified") return false;
       if (mode === "stack" && s.toastStatus !== "verified") return false;
       return true;
@@ -651,7 +660,7 @@
 
   async function init() {
     try {
-      const resp = await fetch("./data/restaurants.json?v=3", { cache: "no-store" });
+      const resp = await fetch("./data/restaurants.json?v=4", { cache: "no-store" });
       if (resp.ok) dataset = await resp.json();
     } catch {
       // file:// fallback

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Seattle Resy + ToastTab Gift Card Finder &amp; AmEx Credit Tracker</title>
+  <title>Greater Seattle &amp; Bellevue Resy + ToastTab Gift Card Finder &amp; AmEx Credit Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
@@ -17,8 +17,8 @@
       <div class="brand">
         <div class="brand-badge">RESY × TOAST</div>
         <div>
-          <h1>Seattle Resy + ToastTab Dining Map</h1>
-          <p class="subtitle">Track new Seattle/Eastside Resy restaurants, verify ToastTab eGift cards, and maximize AmEx Resy credits</p>
+          <h1>Greater Seattle &amp; Bellevue Resy + ToastTab Map</h1>
+          <p class="subtitle">Track Seattle, Bellevue, Kirkland, Redmond &amp; Issaquah Resy spots, ToastTab eGift cards, and AmEx Resy credits</p>
         </div>
       </div>
 
@@ -44,9 +44,15 @@
         <div class="filter-bar">
           <input id="searchInput" class="search-input" type="search" placeholder="Search restaurant, neighborhood, cuisine..." />
           <select id="regionSelect">
-            <option value="all">All Areas (Seattle + Eastside)</option>
+            <option value="all">All Greater Seattle (Seattle + Eastside)</option>
             <option value="Seattle">Seattle</option>
-            <option value="Eastside">Eastside (Bellevue / Kirkland / Redmond / Renton)</option>
+            <option value="Eastside">All Eastside</option>
+            <option value="city:Bellevue">Bellevue</option>
+            <option value="city:Kirkland">Kirkland</option>
+            <option value="city:Redmond">Redmond</option>
+            <option value="city:Issaquah">Issaquah</option>
+            <option value="city:Bothell">Bothell</option>
+            <option value="city:Renton">Renton</option>
           </select>
           <select id="cuisineSelect">
             <option value="all">All Cuisines</option>
@@ -125,11 +131,16 @@
               </select>
             </div>
             <div class="field">
-              <label for="optRegion">Area</label>
+              <label for="optRegion">Area / City</label>
               <select id="optRegion">
-                <option value="all">Seattle + Eastside</option>
+                <option value="all">All Greater Seattle</option>
                 <option value="Seattle">Seattle Only</option>
-                <option value="Eastside">Eastside Only</option>
+                <option value="Eastside">All Eastside</option>
+                <option value="city:Bellevue">Bellevue</option>
+                <option value="city:Kirkland">Kirkland</option>
+                <option value="city:Redmond">Redmond</option>
+                <option value="city:Issaquah">Issaquah</option>
+                <option value="city:Bothell">Bothell</option>
               </select>
             </div>
             <label class="pill-toggle" style="align-self:end;height:36px">
@@ -391,7 +402,7 @@
 
   <div class="toast hidden" id="toast"></div>
 
-  <script src="./data/restaurants.js?v=3"></script>
-  <script src="./app.js?v=3"></script>
+  <script src="./data/restaurants.js?v=4"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>
