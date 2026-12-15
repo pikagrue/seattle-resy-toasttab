@@ -1,7 +1,7 @@
 // Auto-generated from data/restaurants.json so index.html works over file:// as well as HTTP.
 window.__SEATTLE_RESY_DATA__ = {
   "meta": {
-    "lastScan": "2026-12-12",
+    "lastScan": "2026-12-15",
     "regions": [
       "Seattle",
       "Eastside"
@@ -819,10 +819,10 @@ window.__SEATTLE_RESY_DATA__ = {
       "resyUrl": "https://resy.com/cities/bellevue-wa/venues/stk-bellevue",
       "mapsUrl": "https://maps.google.com/?q=STK%20Bellevue%20Bellevue%20WA",
       "websiteUrl": "https://stksteakhouse.com/venues/bellevue/",
-      "toastStatus": "unchecked",
+      "toastStatus": "non_toast",
       "toastGiftCardUrl": "",
       "toastOrderingUrl": "",
-      "giftCardProvider": "Unreachable",
+      "giftCardProvider": "Olo",
       "priceTier": "",
       "estDinnerPerPerson": 125,
       "estDinnerForTwo": 250,
